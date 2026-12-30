@@ -18,6 +18,7 @@ two exercises. Pick one, read the code, break it, fix it, extend it.
 | 03 | [Expense splitter](projects/03-expense-splitter/) | `Decimal`, integer money, a greedy algorithm |
 | 04 | [Word frequency](projects/04-word-frequency/) | Unicode character categories, `Counter`, files and stdin |
 | 05 | [Flashcards](projects/05-flashcards/) | the Leitner system, JSON state, injected input and output |
+| 06 | [Duplicate file finder](projects/06-duplicate-file-finder/) | recursive directory walks, grouping by size, chunked SHA-256 hashing |
 | 07 | [Maze solver](projects/07-maze-solver/) | breadth-first search (`deque`), 2D grids, shortest paths |
 
 ## Try one
