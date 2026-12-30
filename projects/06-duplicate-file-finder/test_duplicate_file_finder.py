@@ -50,7 +50,20 @@ class DuplicateFileFinderTests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.strip(), "No duplicate files found.")
+    def test_skips_symlinks_to_regular_files(self):
+            with tempfile.TemporaryDirectory() as directory:
+                folder = Path(directory)
+                source = folder / "original.txt"
+                source.write_bytes(b"one file")
+                try:
+                    (folder / "alias.txt").symlink_to(source)
+                except (OSError, NotImplementedError) as error:
+                    self.skipTest(f"Cannot create symlinks: {error}")
 
+                result = run_cli(folder)
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.strip(), "No duplicate files found.")
     def test_rejects_a_missing_folder(self):
         with tempfile.TemporaryDirectory() as directory:
             result = run_cli(Path(directory) / "missing")
